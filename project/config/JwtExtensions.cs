@@ -1,9 +1,10 @@
+using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-
+using Microsoft.IdentityModel.JsonWebTokens; 
 namespace MyProject.Extensions
 {
     public static class JwtExtensions
@@ -14,7 +15,6 @@ namespace MyProject.Extensions
         )
         {
             var jwtSettings = config.GetSection("Jwt");
-            Console.WriteLine("Validator key: " + jwtSettings["Key"]);
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]!));
 
@@ -33,6 +33,8 @@ namespace MyProject.Extensions
                         ValidateLifetime = true,
                         ValidateIssuerSigningKey = true,
                         IssuerSigningKey = key,
+                        NameClaimType = JwtRegisteredClaimNames.Sub,
+                        RoleClaimType = ClaimTypes.Role,
                     };
 
                     options.Events = new JwtBearerEvents
