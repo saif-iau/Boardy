@@ -53,6 +53,14 @@ namespace MyProject.Controllers
                 Content = note.Content,
                 IsPinned = note.IsPinned,
                 TagIds = note.NoteTags?.Select(nt => nt.TagId).ToArray() ?? Array.Empty<int>(),
+                Tags =
+                    note.NoteTags?.Select(nt => new TagDto
+                        {
+                            Id = nt.Tag.Id,
+                            Name = nt.Tag.Name,
+                            Color = nt.Tag.Color, // Add other tag properties as needed
+                        })
+                        .ToArray() ?? Array.Empty<TagDto>(),
                 AttachmentFileName = note.Attachment?.FileName,
                 AttachmentFilePath = note.Attachment?.FilePath,
             });
